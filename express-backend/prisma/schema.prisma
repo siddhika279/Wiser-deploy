@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Ride {
+  id             Int             @id @default(autoincrement())
+  sourceName     String
+  sourceLat      Float
+  sourceLng      Float
+  destName       String
+  destLat        Float
+  destLng        Float
+  departureTime  DateTime
+  price          Int
+  totalSeats     Int
+  seatsRemaining Int
+  driverId       Int
+  status         RideStatus      @default(OPEN)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime
+  User           User            @relation(fields: [driverId], references: [id])
+  RidePassenger  RidePassenger[]
+}
+
+model RidePassenger {
+  id           Int             @id @default(autoincrement())
+  ride_id      Int
+  passenger_id Int
+  status       PassengerStatus
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime
+  User         User            @relation(fields: [passenger_id], references: [id])
+  Ride         Ride            @relation(fields: [ride_id], references: [id])
+
+  @@unique([ride_id, passenger_id])
+}
+
+model User {
+  id            Int             @id @default(autoincrement())
+  email         String          @unique
+  password      String
+  name          String
+  phone         String
+  gender        String?
+  isDriver      Boolean?        @default(false)
+  points        Int             @default(0)
+  carbonSaved   Float?          @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime
+  Ride          Ride[]
+  RidePassenger RidePassenger[]
+}
+
+enum PassengerStatus {
+  REQUESTED
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  COMPLETED
+}
+
+enum RideStatus {
+  OPEN
+  FULL
+  CANCELLED
+  COMPLETED
+}

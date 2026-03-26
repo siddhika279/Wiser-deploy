@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "phone" DROP NOT NULL,
+ALTER COLUMN "isDriver" DROP NOT NULL,
+ALTER COLUMN "isDriver" SET DEFAULT false;

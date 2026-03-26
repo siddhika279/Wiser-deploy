@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: rgba(139, 255, 63, 0.2);
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #e5e7eb;
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 20, 0.72) 0%,
+    rgba(10, 10, 10, 0.86) 100%
+  );
+  border: 1px solid rgba(139, 255, 63, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 34px rgba(16, 185, 129, 0.16);
+}
+
+.gradient-text {
+  background-image: linear-gradient(135deg, #8bff3f 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
